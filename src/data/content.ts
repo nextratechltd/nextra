@@ -190,6 +190,7 @@ export const gallery = [
   { image: "/images/gallery/12-wall-sms-gold.jpg", alt: "Hybrid inverter and lithium battery installation" },
   { image: "/images/gallery/13-wall-luxsun.jpg", alt: "Inverter and battery cabinet installed beside a window" },
   { image: "/images/gallery/14-wall-gospower-four.jpg", alt: "Large installation with four inverters and four batteries" },
+  { image: "/images/gallery/15-wall-deye-four-batteries.jpg", alt: "Hybrid inverter with four lithium batteries, breakers and DC distribution box" },
 ];
 
 // Reviews are switched off for now (the Reviews section is not rendered in App.tsx).
