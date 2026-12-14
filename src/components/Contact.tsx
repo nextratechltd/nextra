@@ -1,8 +1,10 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { buildWhatsAppLink, company, defaultWhatsAppMessage, enquiryTopics, hero } from "../data/content";
-import { ClockIcon, MailIcon, PinIcon } from "./Icons";
+import { MailIcon, PinIcon } from "./Icons";
 import Reveal from "./Reveal";
+
+type FormStatus = "idle" | "sending" | "sent" | "error";
 
 const inputClasses =
   "w-full rounded-xl border border-[#AEB6BF] bg-white px-3.5 py-3 text-base transition focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30";
@@ -12,21 +14,31 @@ export default function Contact() {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [topic, setTopic] = useState(enquiryTopics[0]);
   const [message, setMessage] = useState("");
-  const [isSent, setIsSent] = useState(false);
+  const [status, setStatus] = useState<FormStatus>("idle");
 
-  // There is no server yet, so the form opens WhatsApp with the enquiry already typed out.
-  // To send enquiries by email instead, replace this function with a call to an email service.
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  // Sends the enquiry to Formspree, which emails it to the business.
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const enquiryText = `Hello Nextra Technologies, my name is ${fullName} (${phoneNumber}). ${topic}: ${message}`;
-    window.open(buildWhatsAppLink(enquiryText), "_blank", "noopener");
-    setIsSent(true);
+    setStatus("sending");
+    try {
+      const response = await fetch(company.formEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ name: fullName, phone: phoneNumber, topic, message }),
+      });
+      if (!response.ok) throw new Error("Form submission failed");
+      setStatus("sent");
+      setFullName("");
+      setPhoneNumber("");
+      setMessage("");
+    } catch {
+      setStatus("error");
+    }
   };
 
   const contactDetails = [
     { icon: <MailIcon className="h-[22px] w-[22px]" />, text: company.email },
     { icon: <PinIcon className="h-[22px] w-[22px]" />, text: company.address },
-    { icon: <ClockIcon className="h-[22px] w-[22px]" />, text: company.openingHours },
   ];
 
   return (
@@ -48,7 +60,7 @@ export default function Contact() {
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <a
-                  href="tel:"
+                  href={company.phoneLink}
                   className="rounded-full bg-brand px-7 py-3.5 text-center font-semibold text-white transition hover:bg-white hover:text-ink"
                 >
                   Call {company.phone}
@@ -94,15 +106,20 @@ export default function Contact() {
               </div>
               <button
                 type="submit"
-                className="min-h-[44px] rounded-full bg-ink px-6 py-4 font-semibold text-white transition hover:bg-brand"
+                disabled={status === "sending"}
+                className="min-h-[44px] rounded-full bg-ink px-6 py-4 font-semibold text-white transition hover:bg-brand disabled:opacity-60"
               >
-                Send enquiry
+                {status === "sending" ? "Sending…" : "Send enquiry"}
               </button>
               <p
                 role="status"
-                className={`text-center text-sm text-muted transition-opacity duration-300 ${isSent ? "opacity-100" : "opacity-0"}`}
+                className={`text-center text-sm transition-opacity duration-300 ${
+                  status === "sent" || status === "error" ? "opacity-100" : "opacity-0"
+                } ${status === "error" ? "text-red-600" : "text-muted"}`}
               >
-                Opening WhatsApp with your enquiry…
+                {status === "error"
+                  ? "Sorry, that did not send. Please message us on WhatsApp instead."
+                  : "Thank you. We have received your enquiry and will get back to you soon."}
               </p>
             </form>
           </div>

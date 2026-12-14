@@ -8,12 +8,14 @@ export const company = {
   name: "Nextra Technologies Ltd",
   shortName: "nextra",
   phone: "0813 007 2341",
+  phoneLink: "tel:+2348130072341",
+  // Contact form submissions are emailed by Formspree (formspree.io) to the address set up there.
+  formEndpoint: "https://formspree.io/f/xkjbrppr",
   rcNumber: "RC 7072722",
   // Digits only, with country code (234 replaces the leading 0). Used for WhatsApp links.
   whatsappNumber: "2347088627584",
-  email: "[info@yourdomain.com]",
+  email: "info@nextratechnologiesltd.com",
   address: "15 Tunde Bello Street, Isashi Road, off Akute, Ogun State",
-  openingHours: "9:00am – 5:00pm",
   serviceArea: "Lagos, Ogun and across Nigeria",
 };
 
@@ -43,14 +45,14 @@ export const hero = {
 
 export const stats = [
   { value: "500+", label: "Installations" },
-  { value: "6+", label: "Years in business" },
-  { value: "6", label: "States served" },
+  { value: "10+", label: "Years in business" },
+  { value: "12+", label: "States served" },
 ];
 
 export const about = {
-  heading: "Six years of keeping homes and businesses powered and protected",
+  heading: "Ten years of keeping homes and businesses powered and protected",
   story:
-    "Nextra Technologies Ltd designs, supplies and installs solar power and CCTV security systems for homes and businesses across six states. With more than six years in the field and over 500 installations behind us, we have learned that a good system is more than good equipment. It is the right size for your load, installed cleanly, and backed by a team that picks up the phone when you need us.",
+    "Nextra Technologies Ltd designs, supplies and installs solar power and CCTV security systems for homes and businesses in more than 12 states, and we are available for projects anywhere in Nigeria. With more than ten years in the field and over 500 installations behind us, we have learned that a good system is more than good equipment. It is the right size for your load, installed cleanly, and backed by a team that picks up the phone when you need us.",
   promise: "Reliable power. Secure property.",
   mainImage: "/images/installs/home-felicity.jpg",
   secondImage: "/images/installs/home-vomi.jpg",
@@ -102,40 +104,70 @@ export const industries = [
 ];
 export const solutions = [
   {
-    tier: "Residential",
-    name: "Home systems",
-    spec: "[X]kVA inverter · [X]kWh battery",
-    features: ["[Feature one]", "[Feature two]", "[Feature three]"],
-    price: "₦[YOUR PRICE]",
+    tier: "Package one",
+    name: "3kVA system",
+    spec: "3kVA inverter · 2.5kWh lithium battery",
+    features: [
+      "4 × 650W solar panels",
+      "PV and AC cables",
+      "AC and DC breakers",
+      "Voltage surge protection",
+      "Bypass switch and accessories",
+      "Installation and delivery included",
+      "2-year inverter warranty",
+      "5-year battery warranty",
+    ],
+    loads: "1 TV, 5 lighting points, 2 fans, 1 freezer, 1 blender and a laptop",
+    price: "₦2,200,000",
   },
   {
-    tier: "Commercial",
-    name: "Shop and office systems",
-    spec: "[X]kVA inverter · [X]kWh battery",
-    features: ["[Feature one]", "[Feature two]", "[Feature three]"],
-    price: "₦[YOUR PRICE]",
+    tier: "Package two",
+    name: "4kVA system",
+    spec: "4kVA inverter · 5kWh lithium battery",
+    features: [
+      "5 × 650W solar panels",
+      "PV and AC cables",
+      "AC and DC breakers",
+      "Voltage surge protection",
+      "Bypass switch and accessories",
+      "Installation and delivery included",
+      "2-year inverter warranty",
+      "5-year battery warranty",
+    ],
+    loads: "2 TVs, 10 lighting points, 3 fans, 1 fridge or freezer, 1 blender, a washing machine and a pumping machine",
+    price: "₦3,200,000",
   },
   {
-    tier: "Industrial",
-    name: "Large-load systems",
-    spec: "[X]kVA inverter · [X]kWh battery",
-    features: ["[Feature one]", "[Feature two]", "[Feature three]"],
-    price: "₦[YOUR PRICE]",
+    tier: "Package three",
+    name: "6kVA system",
+    spec: "6kVA inverter · 16kWh lithium battery",
+    features: [
+      "12 × 650W solar panels",
+      "PV and AC cables",
+      "AC and DC breakers",
+      "Voltage surge protection",
+      "Bypass switch and accessories",
+      "Installation and delivery included",
+      "2-year inverter warranty",
+      "5-year battery warranty",
+    ],
+    loads: "3 TVs, 20 lighting points, 4 fans, 2 fridges or freezers, 1 blender, 1 AC, a washing machine and a pumping machine",
+    price: "₦5,500,000",
   },
 ];
 
-export const sizing = {
-  heading: "Not sure what size you need?",
-  text: "Tell us what you want to power. We will recommend a system and send you a quote.",
-  example: {
-    title: "[X]kVA system for [property type]",
-    details: [
-      { label: "Inverter", value: "[X]kVA" },
-      { label: "Battery", value: "[X]kWh" },
-      { label: "Panels", value: "[X] units" },
-    ],
-    price: "₦[YOUR PRICE]",
-  },
+/** The wide "custom quote" card under the three packages. */
+export const customQuote = {
+  tier: "Custom",
+  title: "Need something different?",
+  text: "Tell us what you want to power. We will recommend a system sized to your load and send you a quote.",
+  features: [
+    "Sized to your actual load",
+    "Solar, inverter and battery systems of any size",
+    "CCTV and surveillance for homes and businesses",
+    "Free quote",
+  ],
+  whatsappMessage: "Hello Nextra Technologies, I would like a custom quote.",
 };
 
 /**
@@ -160,8 +192,9 @@ export const gallery = [
   { image: "/images/gallery/14-wall-gospower-four.jpg", alt: "Large installation with four inverters and four batteries" },
 ];
 
-// Add real reviews here (with the customer's permission). While the list is empty
-// the reviews section shows placeholder cards, so swap them out before launch.
+// Reviews are switched off for now (the Reviews section is not rendered in App.tsx).
+// To bring them back: add real reviews here (with the customer's permission),
+// then add <Reviews /> back to App.tsx.
 export const reviews = [
   { text: "[Paste a real customer review here.]", name: "[Customer name]", location: "[Location]" },
   { text: "[Paste a real customer review here.]", name: "[Customer name]", location: "[Location]" },
@@ -216,7 +249,7 @@ export const faqs = [
   {
     question: "What batteries and warranty do you offer?",
     answer:
-      "We use lithium batteries only. Inverters carry a 3 to 5 year warranty, batteries 5 to 10 years, and solar panels 10 years.",
+      "We use lithium batteries only. Our packages come with a 2-year inverter warranty and a 5-year battery warranty, and solar panels carry up to 10 years.",
   },
   {
     question: "What happens after installation?",
@@ -253,6 +286,6 @@ export const footerLinks = {
     { label: "Solar & inverter", href: "#solutions" },
     { label: "CCTV", href: "#solutions" },
     { label: "Industries", href: "#industries" },
-    { label: "System sizing", href: "#sizing" },
+    { label: "Custom quote", href: "#custom-quote" },
   ],
 };

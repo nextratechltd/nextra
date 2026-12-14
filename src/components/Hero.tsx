@@ -27,7 +27,7 @@ export default function Hero() {
 
         <div className="mt-9 flex animate-fade-up flex-col gap-4 [animation-delay:450ms] sm:flex-row">
           <a
-            href="#sizing"
+            href="#custom-quote"
             className="rounded-full bg-brand px-8 py-4 text-center text-base font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-ink"
           >
             Get a free quote

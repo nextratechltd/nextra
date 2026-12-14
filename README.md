@@ -32,9 +32,9 @@ Connect the repo in Netlify, or drag the `dist` folder after `npm run build`. `n
 
 1. Fill in `content.ts` (phone, WhatsApp number as digits e.g. `2348012345678`, email, address, prices, specs, FAQ answers).
 2. Confirm the installation photos are Nextra's own work, and add more so photos are not repeated.
-3. Replace the placeholder reviews with real ones, or remove `<Reviews />` from `src/App.tsx`.
-4. The contact form opens WhatsApp with the enquiry typed out. To send email instead, change `handleSubmit` in `src/components/Contact.tsx`.
-5. Add the business email in `content.ts` once it is ready. The footer logo is `public/images/logo-light.png`, a white-text version made from the transparent logo.
+3. The Reviews section is switched off. To bring it back, add real reviews to `reviews` in `content.ts` and add `<Reviews />` back to `src/App.tsx`.
+4. The contact form posts to Formspree (`formEndpoint` in `content.ts`), which emails each enquiry to the address registered on the Formspree form.
+5. The footer logo is `public/images/logo-light.png`, a white-text version made from the transparent logo.
 
 ## Animations
 

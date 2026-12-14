@@ -7,8 +7,6 @@ import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import HowItWorks from "./components/HowItWorks";
 import Industries from "./components/Industries";
-import Reviews from "./components/Reviews";
-import Sizing from "./components/Sizing";
 import Solutions from "./components/Solutions";
 import WhyChooseUs from "./components/WhyChooseUs";
 
@@ -22,9 +20,7 @@ export default function App() {
         <WhyChooseUs />
         <Industries />
         <Solutions />
-        <Sizing />
         <Gallery />
-        <Reviews />
         <HowItWorks />
         <Faq />
         <Contact />

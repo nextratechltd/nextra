@@ -32,10 +32,10 @@ export default function Navbar() {
               {company.phone}
             </span>
             <a
-              href="#sizing"
+              href="#custom-quote"
               className="rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-ink md:px-5 md:text-[15px]"
             >
-              Size my system
+              Get a quote
             </a>
             <button
               type="button"
