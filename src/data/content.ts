@@ -19,6 +19,13 @@ export const company = {
   serviceArea: "Lagos, Ogun and across Nigeria",
 };
 
+/** Social media profiles, shown in the footer. Remove a line to hide it. */
+export const socialLinks = [
+  { name: "Facebook", href: "https://www.facebook.com/collinsinstallationservices" },
+  { name: "Instagram", href: "https://www.instagram.com/nextratechnologiesltd" },
+  { name: "TikTok", href: "https://www.tiktok.com/@nextratechnologiesltd" },
+];
+
 /** Builds a WhatsApp link that opens a chat with a ready-typed message. */
 export function buildWhatsAppLink(message: string): string {
   return `https://wa.me/${company.whatsappNumber}?text=${encodeURIComponent(message)}`;

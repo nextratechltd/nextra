@@ -1,4 +1,29 @@
-import { company, footerLinks } from "../data/content";
+import { company, footerLinks, socialLinks } from "../data/content";
+
+function SocialIcon({ name }: { name: string }) {
+  const iconProps = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": true };
+  if (name === "Facebook") {
+    return (
+      <svg {...iconProps}>
+        <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.5v3h2.9V21h3.1z" />
+      </svg>
+    );
+  }
+  if (name === "Instagram") {
+    return (
+      <svg {...iconProps} fill="none" stroke="currentColor" strokeWidth="1.8">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...iconProps}>
+      <path d="M16.6 3h-2.9v12.2a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.5 5.5 0 1 0 4.7 5.5V9.1a6.7 6.7 0 0 0 3.9 1.2V7.4a3.9 3.9 0 0 1-3.9-4.4z" />
+    </svg>
+  );
+}
 
 export default function Footer() {
   return (
@@ -38,6 +63,22 @@ export default function Footer() {
           <p>{company.phone}</p>
           <p>{company.email}</p>
           <p>{company.address}</p>
+          <ul className="mt-4 flex gap-3">
+            {socialLinks.map((social) => (
+              <li key={social.name}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Nextra Technologies on ${social.name}`}
+                  title={social.name}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#2A3370] text-white transition-colors hover:border-brand-light hover:text-brand-light"
+                >
+                  <SocialIcon name={social.name} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
