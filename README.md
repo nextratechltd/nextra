@@ -11,9 +11,15 @@ npm run dev      # local preview at http://localhost:5173
 npm run build    # production files in /dist
 ```
 
-## Deploying to Netlify
+## Deploying to Cloudflare
 
-Connect the repo in Netlify, or drag the `dist` folder after `npm run build`. `netlify.toml` already sets the build command and publish folder.
+Push the repo to GitHub, then in the Cloudflare dashboard create a Pages project from it (Workers & Pages, Create, Pages, Connect to Git).
+
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Node version: `.node-version` sets 22 (Vite 8 needs Node 20.19 or newer). If a build fails on the Node version, add an environment variable `NODE_VERSION` = `22`.
+
+You can also deploy by hand: `npm run build`, then `npx wrangler pages deploy dist`.
 
 ## Where things live
 
